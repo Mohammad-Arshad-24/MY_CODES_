@@ -1,0 +1,19 @@
+class Solution {
+    public int minDeletion(String s, int k) {
+        HashMap<Character,Integer> h=new HashMap<>();
+        int min=0;
+        for(char c: s.toCharArray()){
+            h.put(c,h.getOrDefault(c,0)+1);
+        }
+        if(h.size()<=k){
+            return 0;
+        }
+        ArrayList<Integer> a=new ArrayList<>(h.values());
+        Collections.sort(a);
+        int ct=h.size()-k;
+        for(int i=0;i<ct;i++){
+            min+=a.get(i);
+        }
+        return min;
+    }
+}
