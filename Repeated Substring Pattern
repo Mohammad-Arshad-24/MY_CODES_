@@ -1,0 +1,44 @@
+
+# refix Enumeration
+class Solution {
+    public boolean repeatedSubstringPattern(String s) {
+        int l = s.length();
+        if(l==1){return false;}
+        String c="";
+        HashMap<Character,Integer> h=new HashMap<>();
+        for(int i=0;i<l;i++){
+            if(!h.containsKey(s.charAt(i))){
+            h.put(s.charAt(i),1);
+            c+=s.charAt(i);
+        }
+        else{
+            break;
+        }
+    }
+  if (l%c.length()==0) {
+            if (c.repeat(l/c.length()).equals(s)) {
+                return true;
+            }
+        }
+                return false;
+    }
+}
+
+
+#Best Code
+class Solution {
+    public boolean repeatedSubstringPattern(String s) {
+        int l=s.length();
+        for (int i=1; i<=l/2;i++) {
+            if (l%i==0) {
+                String c=s.substring(0, i);
+
+                if (c.repeat(l/i).equals(s)) {
+                    return true;
+                }
+            }
+        }
+
+        return false;
+    }
+}
