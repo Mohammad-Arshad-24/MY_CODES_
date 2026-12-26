@@ -1,0 +1,15 @@
+class Solution {
+    public List<Integer> toggleLightBulbs(List<Integer> bulbs) {
+        HashMap<Integer,Integer> h= new HashMap<>();
+        ArrayList<Integer> b=new ArrayList<>();
+        for(int i=0;i<bulbs.size();i++){
+            h.put(bulbs.get(i),h.getOrDefault(bulbs.get(i),0)+1);
+        }
+        for(int key : h.keySet()){
+            if(h.get(key)%2!=0){
+            b.add(key);}
+        }
+        Collections.sort(b);
+        return b;
+    }
+}
